@@ -1,0 +1,22 @@
+[pytest]
+minversion = "9.0"
+addopts = [
+    "--strict-config",
+    "--strict-markers",
+    # Output:
+    "--tb=short",
+    # Coverage:
+    "--cov={{cookiecutter.project_name.lower().replace('-', '_')}}",
+    "--cov=tests",
+    "--cov-branch",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=html",
+    "--cov-report=xml",
+    "--cov-fail-under=90",
+    # Misc:
+    "--cache-clear",
+    "--durations=10",
+]
+testpaths = [
+    "tests/"
+]

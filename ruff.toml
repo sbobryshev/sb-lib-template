@@ -1,0 +1,49 @@
+target-version = "py312"
+line-length = 88
+fix = true
+extend-exclude = [
+  # Internal project:
+  "[{][{]cookiecutter.project_name[}][}]",
+  # Dir with local template render attempts
+  "template_tries"
+]
+
+[lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+    "S",  # security
+    "C90",   # McCabe complexity
+    "N",     # pep8-naming
+    "ANN",   # Pytype annotations
+    "B",     # Bugbear
+    "COM",   # Commas
+    "ISC",   # Implicit string concat
+    "PIE",   # Unnecessary code
+    "T20",   # Catch prints
+    "PYI",   # validate pyi files
+    "Q",     # Checks for quotes
+    "RSE",   # Checks raise statements
+    "RET",   # Checks return statements
+    "SLF",   # Self checks
+    "SIM",   # Simplificator
+    "PTH",   # Pathlib checks
+    "ERA",   # Checks for commented out code
+    "PL",    # PyLint checks
+    "RUF",   # Specific to Ruff checks
+    "FA102", # Future annotations
+]
+mccabe = { max-complexity = 10 }
+ignore = [
+    "COM812", # trailing comma, conflicts with `ruff format`
+]
+
+[lint.extend-per-file-ignores]
+"tests/*" = [
+    "S101",  # Allow assert in tests
+]

@@ -1,0 +1,20 @@
+lint:
+	uv run ruff check --fix
+	uv run ruff format
+	uv run mypy .
+
+
+unit:
+	uv run pytest
+
+
+package:
+	uv pip check
+
+
+test: lint package unit
+
+
+publish:
+	uv build
+	uv publish

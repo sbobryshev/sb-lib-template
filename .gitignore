@@ -1,0 +1,10 @@
+.*
+**/__pycache__
+*.pyc
+docs/
+!.dockerignore
+!.gitignore
+!.pre-commit-config.yaml
+!.editorconfig
+
+coverage.xml

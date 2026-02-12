@@ -1,0 +1,31 @@
+[project]
+name = "lib-template"
+version = "0.1.0"
+description = "Bleeding edge cookiecutter template to create new python libraries"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+authors = [
+    { name = "Sviatoslav Bobryshev" },
+]
+dependencies = [
+    "binaryornot-stubs>=0.0.2",
+    "cookiecutter>=2.6.0",
+    "mypy>=1.19.1",
+    "pre-commit>=4.5.1",
+    "pytest>=9.0.2",
+    "pytest-cookies>=0.7.0",
+    "ruff>=0.14.10",
+]
+
+[tool.mypy]
+exclude = [
+    "{{cookiecutter.project_name}}",
+    "template_tries",
+]
+
+[[tool.mypy.overrides]]
+module = [
+    "cookiecutter.*",
+    "pytest_cookies.*",
+]
+ignore_missing_imports = true

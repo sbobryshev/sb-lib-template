@@ -1,0 +1,29 @@
+target-version = "py312"
+line-length = 88
+
+[lint]
+select = ["ALL"]
+ignore = [
+    "ANN",
+    "D",
+    "FA",
+    "RUF001",
+    "RUF002",
+    "RUF003",
+    "COM812",
+    "FBT001", # Strange rule for keyword-only boolean args
+]
+
+[lint.isort]
+combine-as-imports = true
+
+[lint.extend-per-file-ignores]
+"tests/*" = [
+    "S101",
+    "SLF001",
+    "FBT001",  # We allow boolean args in tests because we use @pytest.mark.parametrize
+    "PLR0913", # We allow many arguments in test function because we use fixtures
+    "S311", # Allow random.randint in tests,
+    "S106", # Allow hardcode tokens in tests,
+    "PT003", # A stupid rule that prohibits explicitly specifying a fixture(scope="request")
+]
